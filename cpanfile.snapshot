@@ -619,12 +619,12 @@ DISTRIBUTIONS
       Module::Build::Tiny 0.035
       URI::Escape 0
       perl 5.008001
-  Cpanel-JSON-XS-4.82
-    pathname: R/RU/RURBAN/Cpanel-JSON-XS-4.82.tar.gz
+  Cpanel-JSON-XS-4.83
+    pathname: R/RU/RURBAN/Cpanel-JSON-XS-4.83.tar.gz
     provides:
-      Cpanel::JSON::XS 4.82
-      Cpanel::JSON::XS::Boolean 4.82
-      Cpanel::JSON::XS::Type 4.82
+      Cpanel::JSON::XS 4.83
+      Cpanel::JSON::XS::Boolean 4.83
+      Cpanel::JSON::XS::Type 4.83
     requirements:
       Carp 0
       Config 0
@@ -673,10 +673,10 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Data-Dump-1.26
-    pathname: G/GA/GARU/Data-Dump-1.26.tar.gz
+  Data-Dump-1.28
+    pathname: G/GA/GARU/Data-Dump-1.28.tar.gz
     provides:
-      Data::Dump 1.26
+      Data::Dump 1.28
       Data::Dump::FilterContext undef
       Data::Dump::Filtered undef
       Data::Dump::Trace 0.02
@@ -4053,11 +4053,11 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       Scalar::Util 0
       perl 5.006
-  Sereal-Decoder-7.003
-    pathname: Y/YV/YVES/Sereal-Decoder-7.003.tar.gz
+  Sereal-Decoder-7.009
+    pathname: Y/YV/YVES/Sereal-Decoder-7.009.tar.gz
     provides:
-      Sereal::Decoder 7.003
-      Sereal::Decoder::Constants 7.003
+      Sereal::Decoder 7.009
+      Sereal::Decoder::Constants 7.009
       Sereal::Performance undef
     requirements:
       Devel::CheckLib 1.16
@@ -4065,16 +4065,16 @@ DISTRIBUTIONS
       ExtUtils::ParseXS 2.21
       XSLoader 0
       perl 5.014
-  Sereal-Encoder-7.003
-    pathname: Y/YV/YVES/Sereal-Encoder-7.003.tar.gz
+  Sereal-Encoder-7.009
+    pathname: Y/YV/YVES/Sereal-Encoder-7.009.tar.gz
     provides:
-      Sereal::Encoder 7.003
-      Sereal::Encoder::Constants 7.003
+      Sereal::Encoder 7.009
+      Sereal::Encoder::Constants 7.009
     requirements:
       Devel::CheckLib 1.16
       ExtUtils::MakeMaker 7.0
       ExtUtils::ParseXS 2.21
-      Sereal::Decoder 7.003
+      Sereal::Decoder 7.009
       XSLoader 0
       perl 5.014
   Specio-0.53
