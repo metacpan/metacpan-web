@@ -49,7 +49,7 @@ for (const table of document.querySelectorAll('table.tablesorter')) {
     let sortid = table.dataset.defaultSort;
     if (!sortid) {
         const match = window.location.search.match(/[?&]sort=\[\[([0-9,]+)\]\]/);
-        sortid = match ? decodeURIComponent(match[1]) : '0,0';
+        sortid = match ? match[1] : '0,0';
     }
     let [col, dir] = sortid.split(',').map(Number);
     if (!sortable.includes(headers[col])) {

@@ -34,12 +34,15 @@ table.tablesorter {
                 line-height: inherit;
                 padding-left: 5px;
                 content: "\f0dc"; // fa-sort
+                content: "\f0dc" / "";
             }
             &.tablesorter-headerDesc button:after {
                 content: "\f0d7"; // fa-caret-down
+                content: "\f0d7" / "";
             }
             &.tablesorter-headerAsc button:after {
                 content: "\f0d8"; // fa-caret-up
+                content: "\f0d8" / "";
             }
         }
     }
