@@ -3,7 +3,11 @@ import { test, expect, type Locator } from "@playwright/test";
 const columnValues = (table: Locator, col: number, attr: string | null) =>
     table.evaluate(
         (el, [col, attr]) =>
-            [...(el as HTMLTableElement).tBodies[0].rows].map((row) => {
+            [
+                ...el.querySelectorAll<HTMLTableRowElement>(
+                    ":scope > tbody > tr",
+                ),
+            ].map((row) => {
                 const cell = row.cells[col];
                 return (
                     attr ? cell.getAttribute(attr) : cell.textContent
