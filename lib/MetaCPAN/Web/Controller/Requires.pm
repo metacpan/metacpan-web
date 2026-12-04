@@ -5,8 +5,8 @@ use namespace::autoclean;
 
 BEGIN { extends 'MetaCPAN::Web::Controller' }
 
-# The order of the columns matters here: it matches the ?sort=[[col,dir]]
-# column indices read by root/static/js/tablesorter.mjs.
+# Column order defines the indices of the ?sort=[[col,dir]] parameter handled
+# by the Sortable action role (lib/MetaCPAN/Web/ActionRole/Sortable.pm).
 __PACKAGE__->config(
     sort => {
         distribution => {
