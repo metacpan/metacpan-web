@@ -34,7 +34,7 @@ for (const table of document.querySelectorAll('table.tablesorter')) {
     if (!sortable.length) continue;
 
     for (const th of sortable) {
-        const col = headers.indexOf(th);
+        const index = headers.indexOf(th);
         const button = document.createElement('button');
         button.type = 'button';
         button.append(...th.childNodes);
@@ -42,7 +42,7 @@ for (const table of document.querySelectorAll('table.tablesorter')) {
         th.classList.add('tablesorter-header');
         th.addEventListener('click', () => {
             const desc = th.getAttribute('aria-sort') === 'ascending';
-            sortTable(table, headers, col, desc);
+            sortTable(table, headers, index, desc);
         });
     }
 

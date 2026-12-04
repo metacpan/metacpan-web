@@ -22,7 +22,7 @@ table.tablesorter {
             }
 
             // TODO: clean up hardcoded Font Awesome properties
-            &:after {
+            button:after {
                 font-family: "Font Awesome 6 Free";
                 font-weight: 900;
                 -moz-osx-font-smoothing: grayscale;
@@ -35,10 +35,10 @@ table.tablesorter {
                 padding-left: 5px;
                 content: "\f0dc"; // fa-sort
             }
-            &.tablesorter-headerDesc:after {
+            &.tablesorter-headerDesc button:after {
                 content: "\f0d7"; // fa-caret-down
             }
-            &.tablesorter-headerAsc:after {
+            &.tablesorter-headerAsc button:after {
                 content: "\f0d8"; // fa-caret-up
             }
         }
