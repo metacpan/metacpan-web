@@ -9,8 +9,16 @@ table.tablesorter {
             white-space: nowrap;
             direction: ltr;
 
-            .tablesorter-header-inner {
-                display: inline;
+            button {
+                background: none;
+                border: 0;
+                padding: 0;
+                color: inherit;
+                font: inherit;
+                font-weight: inherit;
+                text-align: inherit;
+                white-space: inherit;
+                cursor: inherit;
             }
 
             // TODO: clean up hardcoded Font Awesome properties

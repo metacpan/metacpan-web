@@ -5,8 +5,8 @@ use namespace::autoclean;
 
 BEGIN { extends 'MetaCPAN::Web::Controller' }
 
-# The order of the columns matters here. It aims to be compatible
-# to jQuery tablesorter plugin.
+# The order of the columns matters here: it matches the ?sort=[[col,dir]]
+# column indices read by root/static/js/tablesorter.mjs.
 __PACKAGE__->config(
     sort => {
         distribution => {
