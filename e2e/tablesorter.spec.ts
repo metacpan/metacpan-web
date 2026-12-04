@@ -54,6 +54,13 @@ test.describe("release table sorting", () => {
         await expect(table.locator("th.date")).not.toHaveAttribute("aria-sort");
         const ascending = await columnValues(table, 0, null);
         expect(ascending.length).toBeGreaterThan(1);
+        const { compare } = new Intl.Collator(undefined, {
+            numeric: true,
+            sensitivity: "base",
+        });
+        expect(ascending).toEqual(
+            [...ascending].sort((a, b) => compare(a ?? "", b ?? "")),
+        );
 
         await release.getByRole("button").press("Enter");
         await expect(release).toHaveAttribute("aria-sort", "descending");
@@ -96,6 +103,24 @@ test("browse table honours ?sort= without a default", async ({ page }) => {
         "descending",
     );
     await expectSorted(table, 2, Number, true);
+});
+
+test("browse table falls back to the first sortable column for an unsortable ?sort=", async ({
+    page,
+}) => {
+    await page.goto("/dist/Moose/source/?sort=[[9,1]]");
+    await expect(page.locator("table.tablesorter th.name")).toHaveAttribute(
+        "aria-sort",
+        "ascending",
+    );
+});
+
+test("data-default-sort wins over ?sort=", async ({ page }) => {
+    await page.goto("/author/OALDERS/latest-releases?sort=[[0,0]]");
+    await expect(page.locator("table.tablesorter th.date")).toHaveAttribute(
+        "aria-sort",
+        "descending",
+    );
 });
 
 test("requires table defaults to date descending", async ({ page }) => {
