@@ -1,97 +1,60 @@
-import jQuery from 'jquery';
-import storage from './storage.js';
+const compare = new Intl.Collator(undefined, {
+    numeric:     true,
+    sensitivity: 'base',
+}).compare;
 
-import 'tablesorter';
+const sortKey = (cell) => {
+    const sort = cell.getAttribute('sort');
+    if (sort && cell.classList.contains('date')) {
+        return String(new Date(sort).getTime());
+    }
+    return (sort ?? cell.textContent).trim();
+};
+
+const sortTable = (table, headers, col, desc) => {
+    for (const th of headers) {
+        th.classList.remove('tablesorter-headerAsc', 'tablesorter-headerDesc');
+        th.removeAttribute('aria-sort');
+    }
+    const th = headers[col];
+    th.classList.add(desc ? 'tablesorter-headerDesc' : 'tablesorter-headerAsc');
+    th.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
+
+    for (const tbody of table.tBodies) {
+        const rows = [...tbody.rows].map(row => [sortKey(row.cells[col]), row]);
+        rows.sort(([a], [b]) => desc ? compare(b, a) : compare(a, b));
+        tbody.append(...rows.map(([, row]) => row));
+    }
+};
 
 for (const table of document.querySelectorAll('table.tablesorter')) {
-    const cfg = {
-        textExtraction: function (node) {
-            const sort = node.getAttribute('sort');
-            if (!sort) return node.textContent;
-            if (node.classList.contains('date')) {
-                return (new Date(sort)).getTime();
-            }
-            else {
-                return sort;
-            }
-        },
-        headers: {},
-    };
+    // Multi-row headers (e.g. lab dashboard) are sorted by their last row.
+    const headers = [...(table.tHead?.rows[table.tHead.rows.length - 1]?.cells ?? [])];
+    const sortable = headers.filter(th => !th.classList.contains('no-sort'));
+    if (!sortable.length) continue;
 
-    const sortable = [];
-    for (const [i, el] of [...table.querySelectorAll(':scope thead th')].entries()) {
-        const header = {};
-        if (el.classList.contains('no-sort')) {
-            header.sorter = false;
-        }
-        else {
-            sortable.push(i);
-        }
-        cfg.headers[i] = header;
+    for (const th of sortable) {
+        const col = headers.indexOf(th);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.append(...th.childNodes);
+        th.append(button);
+        th.classList.add('tablesorter-header');
+        th.addEventListener('click', () => {
+            const desc = th.getAttribute('aria-sort') === 'ascending';
+            sortTable(table, headers, col, desc);
+        });
     }
 
-    let sortid;
-    if (table.id) {
-        const storageid = table.id.replace(/^metacpan_/, '');
-        sortid = storage.getItem('tablesorter:' + storageid);
-    }
-    if (!sortid && table.dataset.defaultSort) {
-        sortid = table.dataset.defaultSort;
-    }
+    let sortid = table.dataset.defaultSort;
     if (!sortid) {
         const match = window.location.search.match(/[?&]sort=\[\[([0-9,]+)\]\]/);
-        if (match) {
-            sortid = decodeURIComponent(match[1]);
-        }
-        else {
-            sortid = '0,0';
-        }
+        sortid = match ? decodeURIComponent(match[1]) : '0,0';
     }
-    try {
-        sortid = JSON.parse('[' + sortid + ']');
+    let [col, dir] = sortid.split(',').map(Number);
+    if (!sortable.includes(headers[col])) {
+        col = headers.indexOf(sortable[0]);
+        dir = 0;
     }
-    catch {
-        sortid = [0, 0];
-    }
-
-    let sortCol;
-    const sortHeader = cfg.headers[sortid[0]];
-    if (typeof sortHeader === 'undefined') {
-        sortCol = [sortable[0], 0];
-    }
-    else if (sortHeader.sorter == false) {
-        sortCol = [sortable[0], 0];
-    }
-    else {
-        sortCol = sortid;
-    }
-    cfg.sortList = [sortCol];
-
-    jQuery(table).tablesorter(cfg);
-}
-
-for (const header of document.querySelectorAll('.tablesorter.remote th.header')) {
-    jQuery(header).unbind('click');
-    header.addEventListener('click', () => {
-        const loc = new URL(document.location);
-        loc.searchParams.set('sort',
-            JSON.stringify([
-                [header.column, header.count++ % 2],
-            ]));
-        window.location.assign(loc);
-    });
-}
-
-for (const header of document.querySelectorAll('.tablesorter th.header')) {
-    const tableid = header.closest('table').id;
-    const storageid = tableid.replace(/^metacpan_/, '');
-    header.addEventListener('click', () => {
-        setTimeout(function () {
-            var sortParam = (new URL(document.location)).searchParams.get('sort');
-            if (sortParam != null) {
-                sortParam = sortParam.slice(2, sortParam.length - 2);
-                storage.setItem('tablesorter:' + storageid, sortParam);
-            }
-        }, 1000);
-    });
+    sortTable(table, headers, col, dir === 1);
 }
