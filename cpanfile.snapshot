@@ -1698,10 +1698,10 @@ DISTRIBUTIONS
       Time::Zone 0
       perl 5.006002
       strict 0
-  HTTP-Entity-Parser-0.25
-    pathname: K/KA/KAZEBURO/HTTP-Entity-Parser-0.25.tar.gz
+  HTTP-Entity-Parser-0.26
+    pathname: K/KA/KAZEBURO/HTTP-Entity-Parser-0.26.tar.gz
     provides:
-      HTTP::Entity::Parser 0.25
+      HTTP::Entity::Parser 0.26
       HTTP::Entity::Parser::JSON undef
       HTTP::Entity::Parser::MultiPart undef
       HTTP::Entity::Parser::OctetStream undef
@@ -1999,36 +1999,36 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Locale-Codes-3.91
-    pathname: S/SB/SBECK/Locale-Codes-3.91.tar.gz
+  Locale-Codes-3.92
+    pathname: S/SB/SBECK/Locale-Codes-3.92.tar.gz
     provides:
-      Locale::Codes 3.91
-      Locale::Codes::Constants 3.91
-      Locale::Codes::Country 3.91
-      Locale::Codes::Country_Codes 3.91
-      Locale::Codes::Country_Retired 3.91
-      Locale::Codes::Currency 3.91
-      Locale::Codes::Currency_Codes 3.91
-      Locale::Codes::Currency_Retired 3.91
-      Locale::Codes::LangExt 3.91
-      Locale::Codes::LangExt_Codes 3.91
-      Locale::Codes::LangExt_Retired 3.91
-      Locale::Codes::LangFam 3.91
-      Locale::Codes::LangFam_Codes 3.91
-      Locale::Codes::LangFam_Retired 3.91
-      Locale::Codes::LangVar 3.91
-      Locale::Codes::LangVar_Codes 3.91
-      Locale::Codes::LangVar_Retired 3.91
-      Locale::Codes::Language 3.91
-      Locale::Codes::Language_Codes 3.91
-      Locale::Codes::Language_Retired 3.91
-      Locale::Codes::Script 3.91
-      Locale::Codes::Script_Codes 3.91
-      Locale::Codes::Script_Retired 3.91
-      Locale::Country 3.91
-      Locale::Currency 3.91
-      Locale::Language 3.91
-      Locale::Script 3.91
+      Locale::Codes 3.92
+      Locale::Codes::Constants 3.92
+      Locale::Codes::Country 3.92
+      Locale::Codes::Country_Codes 3.92
+      Locale::Codes::Country_Retired 3.92
+      Locale::Codes::Currency 3.92
+      Locale::Codes::Currency_Codes 3.92
+      Locale::Codes::Currency_Retired 3.92
+      Locale::Codes::LangExt 3.92
+      Locale::Codes::LangExt_Codes 3.92
+      Locale::Codes::LangExt_Retired 3.92
+      Locale::Codes::LangFam 3.92
+      Locale::Codes::LangFam_Codes 3.92
+      Locale::Codes::LangFam_Retired 3.92
+      Locale::Codes::LangVar 3.92
+      Locale::Codes::LangVar_Codes 3.92
+      Locale::Codes::LangVar_Retired 3.92
+      Locale::Codes::Language 3.92
+      Locale::Codes::Language_Codes 3.92
+      Locale::Codes::Language_Retired 3.92
+      Locale::Codes::Script 3.92
+      Locale::Codes::Script_Codes 3.92
+      Locale::Codes::Script_Retired 3.92
+      Locale::Country 3.92
+      Locale::Currency 3.92
+      Locale::Language 3.92
+      Locale::Script 3.92
     requirements:
       Carp 0
       ExtUtils::MakeMaker 6.30
