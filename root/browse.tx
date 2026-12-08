@@ -49,7 +49,7 @@
     title="[% $file.path %]">[% $file.name %]</a><span class="browse-details d-sm-none"><span class="relatize">[% $date %]</span>[% if !$file.directory { " · " ~ format_bytes($file.stat.size) } %][% if $doc_name { " · " ~ $doc_name } %]</span></td>
   <td class="documentation d-none d-sm-table-cell"><strong><a href="/release/[% $author %]/[% $release %]/view/[% $file.path %]" title="[% $file.path %]" class="ellipsis">[% $doc_name %]</a></strong></td>
   <td class="size d-none d-sm-table-cell" sort="[% $file.directory ? 0 : $file.stat.size %]">[% $file.directory ? '' : format_bytes($file.stat.size) %]</td>
-  <td class="mtime relatize d-none d-sm-table-cell" nowrap="nowrap" sort="[% $date %]">[% $date %]</td>
+  <td class="mtime date relatize d-none d-sm-table-cell" nowrap="nowrap" sort="[% $date %]">[% $date %]</td>
 </tr>
 %%  }
 </tbody>
