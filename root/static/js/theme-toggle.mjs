@@ -15,8 +15,7 @@ function updateToggleIcon(theme) {
     const icon = btn.querySelector('i');
     if (!icon) return;
     icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-    btn.setAttribute('aria-label',
-        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
 }
 
 // Listen for OS preference changes (only when user hasn't explicitly chosen)
