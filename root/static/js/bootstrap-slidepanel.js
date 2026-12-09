@@ -10,14 +10,16 @@ for (const toggle of document.querySelectorAll('[data-bs-toggle="slidepanel"]'))
     }
 
     const showAnim = new Animation(new KeyframeEffect(
-        panel, {
+        panel,
+        {
             transform: ['translateX(-100%)', 'translateX(0)'],
         },
         animDuration,
     ));
 
     const hideAnim = new Animation(new KeyframeEffect(
-        panel, {
+        panel,
+        {
             transform: ['translateX(0)', 'translateX(-100%)'],
         },
         animDuration,

@@ -74,10 +74,9 @@ for (const header of document.querySelectorAll('.tablesorter.remote th.header'))
     jQuery(header).unbind('click');
     header.addEventListener('click', () => {
         const loc = new URL(document.location);
-        loc.searchParams.set('sort',
-            JSON.stringify([
-                [header.column, header.count++ % 2],
-            ]));
+        loc.searchParams.set('sort', JSON.stringify([
+            [header.column, header.count++ % 2],
+        ]));
         window.location.assign(loc);
     });
 }

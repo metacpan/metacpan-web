@@ -41,11 +41,9 @@ const config = {
             setup(build) {
                 build.onResolve({
                     filter: /^\//,
-                },
-                () => ({
+                }, () => ({
                     external: true,
-                }),
-                );
+                }));
 
                 build.initialOptions.metafile = true;
                 build.onStart(() => {
