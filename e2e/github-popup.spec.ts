@@ -206,9 +206,7 @@ test("GitHub popup closes on blur", async ({ page }) => {
     await expect(tip).toBeHidden();
 });
 
-test("GitHub popup stays open while the pointer is on it", async ({
-    page,
-}) => {
+test("GitHub popup stays open while the pointer is on it", async ({ page }) => {
     await mockGitHub(page, repo);
     await page.goto("/dist/Moose");
     await page.locator('a[data-keyboard-shortcut="g r"]').hover();
