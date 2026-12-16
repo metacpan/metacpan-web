@@ -108,6 +108,20 @@ sub by_user {
     )->then( \&_filter_authors );
 }
 
+sub by_email {
+    my ( $self, $email ) = @_;
+
+    return Future->done( { took => 0, total => 0, authors => [] } )
+        if !@$email;
+
+    $self->request( '/author/by_email', undef, { email => $email } )->then(sub {
+        my $data = shift;
+        return { authors => [] }
+            if !exists $data->{authors};
+        Future->done($data);
+    })->then( \&_filter_authors );
+}
+
 my $profile_data = {
     bitbucket => {
         url_format => 'https://bitbucket.org/%s',

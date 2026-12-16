@@ -104,6 +104,10 @@ sub _fetch {
                     maintainers =>
                         $self->_maintainers_from_perms($perm_future)
                 ],
+                [
+                    metadata_authors =>
+                        $self->_metadata_authors($release_data)
+                ],
             );
         },
     )->then( sub {
@@ -114,7 +118,6 @@ sub _fetch {
         $data->{chat}             = $self->_get_chat( $release, $dist );
         $data->{issues}           = $self->_get_issues( $release, $dist );
         $data->{github}           = $dist->{repo}->{github};
-        $data->{metadata_authors} = $self->_parse_metadata_authors($release);
         $data->{repository}       = $self->_get_repository( $release, $dist );
 
         Future->done($data);
@@ -357,22 +360,44 @@ sub _maintainers_from_perms {
     } );
 }
 
-sub _parse_metadata_authors {
+sub _metadata_authors {
     my ( $self, $release ) = @_;
     my @authors;
+    my $emails = {};
     for my $entry ( @{ $release->{metadata}{author} || [] } ) {
-        if ( $entry =~ /^(.+?)\s*<([^>]+)>\s*$/ ) {
-            my %author = ( name => $1, email => $2 );
-            if ( $2 =~ /^([A-Za-z][A-Za-z0-9]*)\@cpan\.org$/i ) {
-                $author{pauseid} = uc $1;
+        my $name = $entry =~ s{\s*<([^>]+)>\s*\z}{}r;
+        my $email = $1;
+        my $author = {
+            name => $name,
+        };
+        if (defined $email) {
+            $author->{email} = $email;
+            if ($email =~ /\A(.*)\@cpan\.org\z/) {
+                $author->{pauseid} = uc $1;
             }
-            push @authors, \%author;
+            else {
+                push $emails->{$email}->@*, $author;
+            }
         }
-        else {
-            push @authors, { name => $entry };
-        }
+        push @authors, $author;
     }
-    return \@authors;
+
+    $self->_author->by_email([keys %$emails])->then(sub {
+        my ( $data ) = @_;
+        for my $author ( $data->{authors}->@* ) {
+            for my $author_email ($author->{email}->@*) {
+                my $meta_authors = $emails->{$author_email}
+                    or next;
+                for my $meta_author ( @$meta_authors ) {
+                    $meta_author->{pauseid} = $author->{pauseid};
+                }
+            }
+        }
+        Future->done( {
+            took => $data->{took},
+            metadata_authors => \@authors,
+        } );
+    });
 }
 
 __PACKAGE__->meta->make_immutable;
