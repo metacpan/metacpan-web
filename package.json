@@ -50,5 +50,9 @@
     "allowScripts": {
         "esbuild@0.28.2": true,
         "@parcel/watcher@2.5.6": true
+    },
+    "overrides": {
+        "glob": "^14.0.6",
+        "minimatch": "^11.0.8"
     }
 }
