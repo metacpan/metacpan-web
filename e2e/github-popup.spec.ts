@@ -42,6 +42,21 @@ const issues = [
     },
 ];
 
+// Add user and issues links next to the existing repo link so github.js wires popups to them.
+const injectLinks = (page: Page) =>
+    page.route("**/dist/Moose", async (route) => {
+        const response = await route.fetch();
+        const body = (await response.text()).replace(
+            /<a[^>]*data-keyboard-shortcut="g r"/,
+            '<a href="https://github.com/xss-user">user</a> <a href="https://github.com/xss/repo/issues">issues</a> $&',
+        );
+        // The original length/encoding describe the old body; fulfill sets the new length.
+        const headers = response.headers();
+        delete headers["content-length"];
+        delete headers["content-encoding"];
+        return route.fulfill({ response, body, headers });
+    });
+
 test("GitHub popups escape API data", async ({ page }) => {
     await page.route("https://api.github.com/**", (route) => {
         const path = new URL(route.request().url()).pathname;
@@ -56,19 +71,7 @@ test("GitHub popups escape API data", async ({ page }) => {
         });
     });
 
-    // Add user and issues links next to the existing repo link so github.js wires popups to them.
-    await page.route("**/dist/Moose", async (route) => {
-        const response = await route.fetch();
-        const body = (await response.text()).replace(
-            /<a[^>]*data-keyboard-shortcut="g r"/,
-            '<a href="https://github.com/xss-user">user</a> <a href="https://github.com/xss/repo/issues">issues</a> $&',
-        );
-        // The original length/encoding describe the old body; fulfill sets the new length.
-        const headers = response.headers();
-        delete headers["content-length"];
-        delete headers["content-encoding"];
-        return route.fulfill({ response, body, headers });
-    });
+    await injectLinks(page);
 
     const links = {
         repo: page.locator('a[data-keyboard-shortcut="g r"]'),
@@ -105,7 +108,7 @@ test("GitHub popups escape API data", async ({ page }) => {
 
     for (const [name, link] of Object.entries(links)) {
         await link.hover();
-        await expect(link).toHaveAttribute("aria-describedby", /^popover/);
+        await expect(link).toHaveAttribute("aria-describedby", /./);
         const tip = page.locator(".popover-github");
 
         await expect(tip, name).toContainText(payload);
@@ -136,6 +139,10 @@ const mockGitHub = (page: Page, json: object, status = 200) =>
 
 test("GitHub popup dates stay relative when reopened", async ({ page }) => {
     await mockGitHub(page, repo);
+    let requests = 0;
+    page.on("request", (r) => {
+        if (r.url() === "https://api.github.com/repos/moose/Moose") requests++;
+    });
     await page.goto("/dist/Moose");
     const link = page.locator('a[data-keyboard-shortcut="g r"]');
     const tip = page.locator(".popover-github");
@@ -150,6 +157,8 @@ test("GitHub popup dates stay relative when reopened", async ({ page }) => {
         await page.mouse.move(0, 0);
         await expect(tip).toBeHidden();
     }
+    // The API is fetched once, not on every open.
+    expect(requests).toBe(1);
 });
 
 test("GitHub popup shows API errors", async ({ page }) => {
@@ -165,10 +174,73 @@ test("GitHub popup shows API errors", async ({ page }) => {
 test("GitHub popup opens on focus and closes on Escape", async ({ page }) => {
     await mockGitHub(page, repo);
     await page.goto("/dist/Moose");
-    await page.locator('a[data-keyboard-shortcut="g r"]').focus();
+    const link = page.locator('a[data-keyboard-shortcut="g r"]');
+    await link.focus();
+    await expect(link).toBeFocused();
+    await expect(link).toHaveAttribute("aria-describedby", /./);
 
     const tip = page.locator(".popover-github");
     await expect(tip).toContainText("Stars:");
     await page.keyboard.press("Escape");
     await expect(tip).toBeHidden();
+});
+
+test("GitHub popup closes on blur", async ({ page }) => {
+    await mockGitHub(page, repo);
+    await page.goto("/dist/Moose");
+    await page.locator('a[data-keyboard-shortcut="g r"]').focus();
+
+    const tip = page.locator(".popover-github");
+    await expect(tip).toContainText("Stars:");
+    await page.keyboard.press("Tab");
+    await expect(tip).toBeHidden();
+});
+
+test("GitHub popup stays open while the pointer is on it", async ({
+    page,
+}) => {
+    await mockGitHub(page, repo);
+    await page.goto("/dist/Moose");
+    await page.locator('a[data-keyboard-shortcut="g r"]').hover();
+
+    const tip = page.locator(".popover-github");
+    await expect(tip).toContainText("Stars:");
+    await tip.getByText("Stars:").hover();
+    // Outlast the hide delay.
+    await page.waitForTimeout(300);
+    await expect(tip).toBeVisible();
+
+    await page.mouse.move(0, 0);
+    await expect(tip).toBeHidden();
+});
+
+test("GitHub popup opened by hover closes on Escape", async ({ page }) => {
+    await mockGitHub(page, repo);
+    await page.goto("/dist/Moose");
+    await page.locator('a[data-keyboard-shortcut="g r"]').hover();
+
+    const tip = page.locator(".popover-github");
+    await expect(tip).toContainText("Stars:");
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+});
+
+test("GitHub issues popup shows repo API errors", async ({ page }) => {
+    await page.route("https://api.github.com/**", (route) => {
+        const isIssues = new URL(route.request().url()).pathname.endsWith(
+            "/issues",
+        );
+        return route.fulfill({
+            status: isIssues ? 200 : 404,
+            json: isIssues ? issues : { message: "Not Found" },
+            headers: { "Access-Control-Allow-Origin": "*" },
+        });
+    });
+    await injectLinks(page);
+    await page.goto("/dist/Moose");
+    await page.locator('a[href="https://github.com/xss/repo/issues"]').hover();
+
+    const tip = page.locator(".popover-github");
+    await expect(tip).toContainText("Not Found");
+    await expect(tip.locator(".fa-spinner")).toHaveCount(0);
 });

@@ -210,6 +210,7 @@ class GitHubUrl {
         };
         // The delay lets the pointer cross from the link into the popup to use its links.
         const hide = () => {
+            clearTimeout(hideTimer);
             hideTimer = setTimeout(hideNow, 150);
         };
 
