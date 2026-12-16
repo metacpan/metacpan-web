@@ -42,6 +42,9 @@ const issues = [
     },
 ];
 
+// github.js hides the popup 150ms after the pointer or focus leaves; wait longer.
+const OUTLAST_HIDE_DELAY = 400;
+
 // Add user and issues links next to the existing repo link so github.js wires popups to them.
 const injectLinks = (page: Page) =>
     page.route("**/dist/Moose", async (route) => {
@@ -108,10 +111,13 @@ test("GitHub popups escape API data", async ({ page }) => {
 
     for (const [name, link] of Object.entries(links)) {
         await link.hover();
-        await expect(link).toHaveAttribute("aria-describedby", /./);
         const tip = page.locator(".popover-github");
 
         await expect(tip, name).toContainText(payload);
+        await expect(link).toHaveAttribute(
+            "aria-describedby",
+            (await tip.getAttribute("id"))!,
+        );
         await expect(tip.locator("img"), name).toHaveCount(0);
         await expect(tip.locator('a[href^="javascript:"]'), name).toHaveCount(
             0,
@@ -177,12 +183,16 @@ test("GitHub popup opens on focus and closes on Escape", async ({ page }) => {
     const link = page.locator('a[data-keyboard-shortcut="g r"]');
     await link.focus();
     await expect(link).toBeFocused();
-    await expect(link).toHaveAttribute("aria-describedby", /./);
 
     const tip = page.locator(".popover-github");
     await expect(tip).toContainText("Stars:");
+    await expect(link).toHaveAttribute(
+        "aria-describedby",
+        (await tip.getAttribute("id"))!,
+    );
     await page.keyboard.press("Escape");
     await expect(tip).toBeHidden();
+    await expect(link).toBeFocused();
 });
 
 test("GitHub popup closes on blur", async ({ page }) => {
@@ -206,12 +216,30 @@ test("GitHub popup stays open while the pointer is on it", async ({
     const tip = page.locator(".popover-github");
     await expect(tip).toContainText("Stars:");
     await tip.getByText("Stars:").hover();
-    // Outlast the hide delay.
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(OUTLAST_HIDE_DELAY);
     await expect(tip).toBeVisible();
 
     await page.mouse.move(0, 0);
     await expect(tip).toBeHidden();
+});
+
+// Leaving then blurring calls hide() twice; re-entering must cancel both timers.
+test("GitHub popup stays open when re-entered after leaving and blurring", async ({
+    page,
+}) => {
+    await mockGitHub(page, repo);
+    await page.goto("/dist/Moose");
+    const link = page.locator('a[data-keyboard-shortcut="g r"]');
+    await link.focus();
+    await link.hover();
+
+    const tip = page.locator(".popover-github");
+    await expect(tip).toContainText("Stars:");
+    await page.mouse.move(0, 0);
+    await link.evaluate((el: HTMLElement) => el.blur());
+    await link.hover();
+    await page.waitForTimeout(OUTLAST_HIDE_DELAY);
+    await expect(tip).toBeVisible();
 });
 
 test("GitHub popup opened by hover closes on Escape", async ({ page }) => {
