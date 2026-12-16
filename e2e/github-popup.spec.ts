@@ -1,4 +1,4 @@
-import { test, expect, type Locator } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 
 const payload = '<img src=x onerror="window.__xss=1">';
 // Both try to break out of the quoted attribute they are rendered into.
@@ -85,10 +85,13 @@ test("GitHub popups escape API data", async ({ page }) => {
         Record<keyof typeof links, (tip: Locator) => Promise<void>>
     > = {
         // An http(s) homepage becomes a link, its value confined to one href.
-        repo: (tip) =>
-            expect(
+        repo: async (tip) => {
+            await expect(
                 tip.getByRole("link", { name: homepage, exact: true }),
-            ).toHaveAttribute("href", homepage),
+            ).toHaveAttribute("href", homepage);
+            // The popover sanitizer drops table markup it doesn't allow.
+            await expect(tip.getByText("Stars:")).toBeVisible();
+        },
         // Email is confined to one mailto href; a non-http blog renders as plain text.
         user: async (tip) => {
             await expect(
@@ -102,10 +105,8 @@ test("GitHub popups escape API data", async ({ page }) => {
 
     for (const [name, link] of Object.entries(links)) {
         await link.hover();
-        await expect(link).toHaveAttribute("aria-describedby", /^qtip-/);
-        const tip = page.locator(
-            `#${await link.getAttribute("aria-describedby")}`,
-        );
+        await expect(link).toHaveAttribute("aria-describedby", /^popover/);
+        const tip = page.locator(".popover-github");
 
         await expect(tip, name).toContainText(payload);
         await expect(tip.locator("img"), name).toHaveCount(0);
@@ -122,4 +123,52 @@ test("GitHub popups escape API data", async ({ page }) => {
     }
 
     expect(await page.evaluate(() => "__xss" in window)).toBe(false);
+});
+
+const mockGitHub = (page: Page, json: object, status = 200) =>
+    page.route("https://api.github.com/**", (route) =>
+        route.fulfill({
+            status,
+            json,
+            headers: { "Access-Control-Allow-Origin": "*" },
+        }),
+    );
+
+test("GitHub popup dates stay relative when reopened", async ({ page }) => {
+    await mockGitHub(page, repo);
+    await page.goto("/dist/Moose");
+    const link = page.locator('a[data-keyboard-shortcut="g r"]');
+    const tip = page.locator(".popover-github");
+
+    for (const pass of ["first", "second"]) {
+        await link.hover();
+        await expect(tip.locator(".relatize"), pass).toHaveAttribute(
+            "title",
+            repo.pushed_at,
+        );
+        await expect(tip, pass).not.toContainText(repo.pushed_at);
+        await page.mouse.move(0, 0);
+        await expect(tip).toBeHidden();
+    }
+});
+
+test("GitHub popup shows API errors", async ({ page }) => {
+    await mockGitHub(page, { message: "Not Found" }, 404);
+    await page.goto("/dist/Moose");
+    await page.locator('a[data-keyboard-shortcut="g r"]').hover();
+
+    const tip = page.locator(".popover-github");
+    await expect(tip).toContainText("Not Found");
+    await expect(tip.locator(".fa-spinner")).toHaveCount(0);
+});
+
+test("GitHub popup opens on focus and closes on Escape", async ({ page }) => {
+    await mockGitHub(page, repo);
+    await page.goto("/dist/Moose");
+    await page.locator('a[data-keyboard-shortcut="g r"]').focus();
+
+    const tip = page.locator(".popover-github");
+    await expect(tip).toContainText("Stars:");
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
 });
