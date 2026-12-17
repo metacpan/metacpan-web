@@ -50,6 +50,13 @@ test_psgi app, sub {
         qr/max-age=86400\b/,
         'search results page has standard CDN cache of one day' );
 
+    # Tagged with the dists listed so a new release purges the cached page
+    like(
+        $res->header('Surrogate-Key'),
+        qr/(?:^|\s)dist=MOOSE(?:\s|$)/,
+        'search results page has surrogate key for listed dist'
+    );
+
     my $tx = tx($res);
     $tx->like( '/html/head/title', qr/moose/, 'title includes search term' );
     my $release
