@@ -7,7 +7,8 @@ use Moose;
 
 BEGIN { extends 'MetaCPAN::Web::Controller' }
 
-use Ref::Util qw( is_arrayref );
+use List::Util qw( uniq );
+use Ref::Util  qw( is_arrayref );
 
 sub index : Path : Args(0) {
     my ( $self, $c ) = @_;
@@ -108,6 +109,12 @@ sub index : Path : Args(0) {
             } );
             $c->detach;
         }
+
+        # Tag the page with each distribution it lists, so that a new
+        # release of any of them purges this cached search from the CDN.
+        $c->add_dist_key($_)
+            for uniq grep defined,
+            map $_->{distribution}, @{ $results->{results} || [] };
 
         my $pageset = $self->pageset( $page, $page_size, $results->{total} );
 
