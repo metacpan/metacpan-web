@@ -536,10 +536,10 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Clone-0.51
-    pathname: A/AT/ATOOMIC/Clone-0.51.tar.gz
+  Clone-0.53
+    pathname: A/AT/ATOOMIC/Clone-0.53.tar.gz
     provides:
-      Clone 0.51
+      Clone 0.53
     requirements:
       ExtUtils::MakeMaker 0
   Clone-PP-1.09
@@ -644,10 +644,10 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.006002
-  Crypt-OpenSSL-RSA-0.41
-    pathname: T/TI/TIMLEGGE/Crypt-OpenSSL-RSA-0.41.tar.gz
+  Crypt-OpenSSL-RSA-0.42
+    pathname: T/TI/TIMLEGGE/Crypt-OpenSSL-RSA-0.42.tar.gz
     provides:
-      Crypt::OpenSSL::RSA 0.41
+      Crypt::OpenSSL::RSA 0.42
     requirements:
       Crypt::OpenSSL::Bignum 0
       Crypt::OpenSSL::Guess 0.11
@@ -1568,22 +1568,18 @@ DISTRIBUTIONS
       perl 5.012
       strict 0
       warnings 0
-  HTML-Escape-1.11
-    pathname: T/TO/TOKUHIROM/HTML-Escape-1.11.tar.gz
+  HTML-Escape-1.12
+    pathname: T/TO/TOKUHIROM/HTML-Escape-1.12.tar.gz
     provides:
-      HTML::Escape 1.11
+      HTML::Escape 1.12
       HTML::Escape::PurePerl undef
     requirements:
-      Devel::PPPort 3.20
       Exporter 0
       ExtUtils::CBuilder 0
       Module::Build 0.4005
-      Module::Build::Pluggable::PPPort 0.04
-      Test::More 0.98
-      Test::Requires 0
       XSLoader 0
       parent 0
-      perl 5.008008
+      perl 5.024
   HTML-Parser-3.87
     pathname: O/OA/OALDERS/HTML-Parser-3.87.tar.gz
     provides:
@@ -3011,11 +3007,11 @@ DISTRIBUTIONS
       perl 5.006002
       strict 0
       warnings 0
-  Net-SSLeay-1.96
-    pathname: C/CH/CHRISN/Net-SSLeay-1.96.tar.gz
+  Net-SSLeay-2.00
+    pathname: C/CH/CHRISN/Net-SSLeay-2.00.tar.gz
     provides:
-      Net::SSLeay 1.96
-      Net::SSLeay::Handle 1.96
+      Net::SSLeay 2.00
+      Net::SSLeay::Handle 2.00
     requirements:
       English 0
       ExtUtils::MakeMaker 0
@@ -3055,101 +3051,101 @@ DISTRIBUTIONS
       POSIX 0
       Time::Local 0
       perl 5.008001
-  PPI-1.292
-    pathname: M/MI/MITHALDU/PPI-1.292.tar.gz
+  PPI-1.296
+    pathname: M/MI/MITHALDU/PPI-1.296.tar.gz
     provides:
-      PPI 1.292
-      PPI::Cache 1.292
-      PPI::Document 1.292
-      PPI::Document::File 1.292
-      PPI::Document::Fragment 1.292
-      PPI::Document::Normalized 1.292
-      PPI::Dumper 1.292
-      PPI::Element 1.292
-      PPI::Exception 1.292
-      PPI::Exception::ParserRejection 1.292
-      PPI::Find 1.292
-      PPI::Lexer 1.292
-      PPI::Node 1.292
-      PPI::Normal 1.292
-      PPI::Normal::Standard 1.292
-      PPI::Singletons 1.292
-      PPI::Statement 1.292
-      PPI::Statement::Break 1.292
-      PPI::Statement::Compound 1.292
-      PPI::Statement::Data 1.292
-      PPI::Statement::End 1.292
-      PPI::Statement::Expression 1.292
-      PPI::Statement::Given 1.292
-      PPI::Statement::Include 1.292
-      PPI::Statement::Include::Perl6 1.292
-      PPI::Statement::Null 1.292
-      PPI::Statement::Package 1.292
-      PPI::Statement::Scheduled 1.292
-      PPI::Statement::Sub 1.292
-      PPI::Statement::Unknown 1.292
-      PPI::Statement::UnmatchedBrace 1.292
-      PPI::Statement::Variable 1.292
-      PPI::Statement::When 1.292
-      PPI::Structure 1.292
-      PPI::Structure::Block 1.292
-      PPI::Structure::Condition 1.292
-      PPI::Structure::Constructor 1.292
-      PPI::Structure::For 1.292
-      PPI::Structure::Given 1.292
-      PPI::Structure::List 1.292
-      PPI::Structure::Signature 1.292
-      PPI::Structure::Subscript 1.292
-      PPI::Structure::Unknown 1.292
-      PPI::Structure::When 1.292
-      PPI::Token 1.292
-      PPI::Token::ArrayIndex 1.292
-      PPI::Token::Attribute 1.292
-      PPI::Token::BOM 1.292
-      PPI::Token::Cast 1.292
-      PPI::Token::Comment 1.292
-      PPI::Token::DashedWord 1.292
-      PPI::Token::Data 1.292
-      PPI::Token::End 1.292
-      PPI::Token::HereDoc 1.292
-      PPI::Token::Label 1.292
-      PPI::Token::Magic 1.292
-      PPI::Token::Number 1.292
-      PPI::Token::Number::Binary 1.292
-      PPI::Token::Number::Exp 1.292
-      PPI::Token::Number::Float 1.292
-      PPI::Token::Number::Hex 1.292
-      PPI::Token::Number::Octal 1.292
-      PPI::Token::Number::Version 1.292
-      PPI::Token::Operator 1.292
-      PPI::Token::Pod 1.292
-      PPI::Token::Prototype 1.292
-      PPI::Token::Quote 1.292
-      PPI::Token::Quote::Double 1.292
-      PPI::Token::Quote::Interpolate 1.292
-      PPI::Token::Quote::Literal 1.292
-      PPI::Token::Quote::Single 1.292
-      PPI::Token::QuoteLike 1.292
-      PPI::Token::QuoteLike::Backtick 1.292
-      PPI::Token::QuoteLike::Command 1.292
-      PPI::Token::QuoteLike::Readline 1.292
-      PPI::Token::QuoteLike::Regexp 1.292
-      PPI::Token::QuoteLike::Words 1.292
-      PPI::Token::Regexp 1.292
-      PPI::Token::Regexp::Match 1.292
-      PPI::Token::Regexp::Substitute 1.292
-      PPI::Token::Regexp::Transliterate 1.292
-      PPI::Token::Separator 1.292
-      PPI::Token::Structure 1.292
-      PPI::Token::Symbol 1.292
-      PPI::Token::Unknown 1.292
-      PPI::Token::Whitespace 1.292
-      PPI::Token::Word 1.292
-      PPI::Tokenizer 1.292
-      PPI::Transform 1.292
-      PPI::Transform::UpdateCopyright 1.292
-      PPI::Util 1.292
-      PPI::XSAccessor 1.292
+      PPI 1.296
+      PPI::Cache 1.296
+      PPI::Document 1.296
+      PPI::Document::File 1.296
+      PPI::Document::Fragment 1.296
+      PPI::Document::Normalized 1.296
+      PPI::Dumper 1.296
+      PPI::Element 1.296
+      PPI::Exception 1.296
+      PPI::Exception::ParserRejection 1.296
+      PPI::Find 1.296
+      PPI::Lexer 1.296
+      PPI::Node 1.296
+      PPI::Normal 1.296
+      PPI::Normal::Standard 1.296
+      PPI::Singletons 1.296
+      PPI::Statement 1.296
+      PPI::Statement::Break 1.296
+      PPI::Statement::Compound 1.296
+      PPI::Statement::Data 1.296
+      PPI::Statement::End 1.296
+      PPI::Statement::Expression 1.296
+      PPI::Statement::Given 1.296
+      PPI::Statement::Include 1.296
+      PPI::Statement::Include::Perl6 1.296
+      PPI::Statement::Null 1.296
+      PPI::Statement::Package 1.296
+      PPI::Statement::Scheduled 1.296
+      PPI::Statement::Sub 1.296
+      PPI::Statement::Unknown 1.296
+      PPI::Statement::UnmatchedBrace 1.296
+      PPI::Statement::Variable 1.296
+      PPI::Statement::When 1.296
+      PPI::Structure 1.296
+      PPI::Structure::Block 1.296
+      PPI::Structure::Condition 1.296
+      PPI::Structure::Constructor 1.296
+      PPI::Structure::For 1.296
+      PPI::Structure::Given 1.296
+      PPI::Structure::List 1.296
+      PPI::Structure::Signature 1.296
+      PPI::Structure::Subscript 1.296
+      PPI::Structure::Unknown 1.296
+      PPI::Structure::When 1.296
+      PPI::Token 1.296
+      PPI::Token::ArrayIndex 1.296
+      PPI::Token::Attribute 1.296
+      PPI::Token::BOM 1.296
+      PPI::Token::Cast 1.296
+      PPI::Token::Comment 1.296
+      PPI::Token::DashedWord 1.296
+      PPI::Token::Data 1.296
+      PPI::Token::End 1.296
+      PPI::Token::HereDoc 1.296
+      PPI::Token::Label 1.296
+      PPI::Token::Magic 1.296
+      PPI::Token::Number 1.296
+      PPI::Token::Number::Binary 1.296
+      PPI::Token::Number::Exp 1.296
+      PPI::Token::Number::Float 1.296
+      PPI::Token::Number::Hex 1.296
+      PPI::Token::Number::Octal 1.296
+      PPI::Token::Number::Version 1.296
+      PPI::Token::Operator 1.296
+      PPI::Token::Pod 1.296
+      PPI::Token::Prototype 1.296
+      PPI::Token::Quote 1.296
+      PPI::Token::Quote::Double 1.296
+      PPI::Token::Quote::Interpolate 1.296
+      PPI::Token::Quote::Literal 1.296
+      PPI::Token::Quote::Single 1.296
+      PPI::Token::QuoteLike 1.296
+      PPI::Token::QuoteLike::Backtick 1.296
+      PPI::Token::QuoteLike::Command 1.296
+      PPI::Token::QuoteLike::Readline 1.296
+      PPI::Token::QuoteLike::Regexp 1.296
+      PPI::Token::QuoteLike::Words 1.296
+      PPI::Token::Regexp 1.296
+      PPI::Token::Regexp::Match 1.296
+      PPI::Token::Regexp::Substitute 1.296
+      PPI::Token::Regexp::Transliterate 1.296
+      PPI::Token::Separator 1.296
+      PPI::Token::Structure 1.296
+      PPI::Token::Symbol 1.296
+      PPI::Token::Unknown 1.296
+      PPI::Token::Whitespace 1.296
+      PPI::Token::Word 1.296
+      PPI::Tokenizer 1.296
+      PPI::Transform 1.296
+      PPI::Transform::UpdateCopyright 1.296
+      PPI::Util 1.296
+      PPI::XSAccessor 1.296
     requirements:
       Carp 0
       Clone 0.30
@@ -3159,7 +3155,7 @@ DISTRIBUTIONS
       File::Path 0
       File::Spec 0.84
       List::Util 1.33
-      Params::Util 1.00
+      Params::SomeUtil 1.08
       Safe::Isa 0
       Scalar::Util 0
       Storable 2.17
@@ -3983,10 +3979,10 @@ DISTRIBUTIONS
       locale 0
       parent 0
       perl 5.008001
-  Readonly-2.05
-    pathname: S/SA/SANKO/Readonly-2.05.tar.gz
+  Readonly-2.06
+    pathname: S/SA/SANKO/Readonly-2.06.tar.gz
     provides:
-      Readonly 2.05
+      Readonly 2.06
       Readonly::Array undef
       Readonly::Hash undef
       Readonly::Scalar undef
@@ -4349,12 +4345,12 @@ DISTRIBUTIONS
       Test::Builder::Module 0
       Test::More 0.88
       perl 5.008_001
-  Test-TCP-2.22
-    pathname: M/MI/MIYAGAWA/Test-TCP-2.22.tar.gz
+  Test-TCP-2.24
+    pathname: T/TO/TOKUHIROM/Test-TCP-2.24.tar.gz
     provides:
-      Net::EmptyPort undef
-      Test::TCP 2.22
-      Test::TCP::CheckPort undef
+      Net::EmptyPort 2.24
+      Test::TCP 2.24
+      Test::TCP::CheckPort 2.24
     requirements:
       ExtUtils::MakeMaker 6.64
       IO::Socket::INET 0
@@ -4362,7 +4358,7 @@ DISTRIBUTIONS
       Test::More 0
       Test::SharedFork 0.29
       Time::HiRes 0
-      perl 5.008001
+      perl 5.024
   Test-Vars-0.017
     pathname: J/JK/JKEENAN/Test-Vars-0.017.tar.gz
     provides:
@@ -4492,51 +4488,51 @@ DISTRIBUTIONS
       Test::More 0
       Test::use::ok 0
       Tie::RefHash 0
-  TimeDate-2.36
-    pathname: A/AT/ATOOMIC/TimeDate-2.36.tar.gz
+  TimeDate-2.39
+    pathname: A/AT/ATOOMIC/TimeDate-2.39.tar.gz
     provides:
-      Date::Format 2.36
-      Date::Format::Generic 2.36
-      Date::Language 2.36
-      Date::Language::Afar 2.36
-      Date::Language::Amharic 2.36
-      Date::Language::Arabic 2.36
-      Date::Language::Austrian 2.36
-      Date::Language::Brazilian 2.36
-      Date::Language::Bulgarian 2.36
-      Date::Language::Chinese 2.36
-      Date::Language::Chinese_GB 2.36
-      Date::Language::Czech 2.36
-      Date::Language::Danish 2.36
-      Date::Language::Dutch 2.36
-      Date::Language::English 2.36
-      Date::Language::Finnish 2.36
-      Date::Language::French 2.36
-      Date::Language::Gedeo 2.36
-      Date::Language::German 2.36
-      Date::Language::Greek 2.36
-      Date::Language::Hungarian 2.36
-      Date::Language::Icelandic 2.36
-      Date::Language::Italian 2.36
-      Date::Language::Norwegian 2.36
-      Date::Language::Occitan 2.36
-      Date::Language::Oromo 2.36
-      Date::Language::Portuguese 2.36
-      Date::Language::Romanian 2.36
-      Date::Language::Russian 2.36
-      Date::Language::Russian_cp1251 2.36
-      Date::Language::Russian_koi8r 2.36
-      Date::Language::Sidama 2.36
-      Date::Language::Somali 2.36
-      Date::Language::Spanish 2.36
-      Date::Language::Swedish 2.36
-      Date::Language::Tigrinya 2.36
-      Date::Language::TigrinyaEritrean 2.36
-      Date::Language::TigrinyaEthiopian 2.36
-      Date::Language::Turkish 2.36
-      Date::Parse 2.36
-      Time::Zone 2.36
-      TimeDate 2.36
+      Date::Format 2.39
+      Date::Format::Generic 2.39
+      Date::Language 2.39
+      Date::Language::Afar 2.39
+      Date::Language::Amharic 2.39
+      Date::Language::Arabic 2.39
+      Date::Language::Austrian 2.39
+      Date::Language::Brazilian 2.39
+      Date::Language::Bulgarian 2.39
+      Date::Language::Chinese 2.39
+      Date::Language::Chinese_GB 2.39
+      Date::Language::Czech 2.39
+      Date::Language::Danish 2.39
+      Date::Language::Dutch 2.39
+      Date::Language::English 2.39
+      Date::Language::Finnish 2.39
+      Date::Language::French 2.39
+      Date::Language::Gedeo 2.39
+      Date::Language::German 2.39
+      Date::Language::Greek 2.39
+      Date::Language::Hungarian 2.39
+      Date::Language::Icelandic 2.39
+      Date::Language::Italian 2.39
+      Date::Language::Norwegian 2.39
+      Date::Language::Occitan 2.39
+      Date::Language::Oromo 2.39
+      Date::Language::Portuguese 2.39
+      Date::Language::Romanian 2.39
+      Date::Language::Russian 2.39
+      Date::Language::Russian_cp1251 2.39
+      Date::Language::Russian_koi8r 2.39
+      Date::Language::Sidama 2.39
+      Date::Language::Somali 2.39
+      Date::Language::Spanish 2.39
+      Date::Language::Swedish 2.39
+      Date::Language::Tigrinya 2.39
+      Date::Language::TigrinyaEritrean 2.39
+      Date::Language::TigrinyaEthiopian 2.39
+      Date::Language::Turkish 2.39
+      Date::Parse 2.39
+      Time::Zone 2.39
+      TimeDate 2.39
     requirements:
       Carp 0
       ExtUtils::MakeMaker 0
