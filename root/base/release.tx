@@ -179,9 +179,6 @@
     <li><hr></li>
     <li class="nav-header">Tools</li>
     <li>
-      <i class="far fa-compass sidebar-icon" aria-hidden="true"></i><a href="https://explorer.metacpan.org/?url=[% uri_escape( $file ? ('/module/' ~ $file.author ~ '/' ~ $file.release ~ '/' ~ $file.path) : ( '/release/' ~ $release.author ~ '/' ~ $release.name ) ) %]">MetaCPAN Explorer</a>
-    </li>
-    <li>
       <i class="fas fa-lock sidebar-icon" aria-hidden="true"></i><a href="/dist/[% $release.distribution %]/permissions">Permissions</a>
     </li>
     <li>
