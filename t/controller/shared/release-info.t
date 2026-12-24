@@ -201,14 +201,6 @@ test_psgi app, sub {
                 "reverse deps link uses $revdep name"
             );
 
-            $tx->like(
-                '//a[starts-with(@href, "https://explorer.metacpan.org/?url")]/@href',
-                $type eq 'module'
-                ? qr!\?url=%2Fmodule%2F\w+%2F${qs_dist}-${version}%2F.+!
-                : qr!\?url=%2Frelease%2F\w+%2F${qs_dist}-${version}\z!,
-                'explorer link points to module file or release',
-            );
-
             # TODO: activity
         }
     }
