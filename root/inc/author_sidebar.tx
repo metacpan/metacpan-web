@@ -89,6 +89,9 @@
         <i class="far fa-folder-open sidebar-icon" aria-hidden="true"></i><a href="[% $author.links.cpan_directory %]">CPAN directory</a> ([% $author.release_count.cpan + $author.release_count.latest %])
     </li>
     <li>
+        <i class="far fa-folder-open sidebar-icon" aria-hidden="true"></i><a href="[% $author.links.backpan_directory %]" title="See all releases ever done by [% $author.pauseid %], not just those currently on CPAN.">BackCPAN directory</a> ([% $author.release_count.values().sum() %])
+    </li>
+    <li>
         <i class="fas fa-thumbs-up sidebar-icon" aria-hidden="true"></i><a href="/author/[% $author.pauseid %]/favorites">Author favorites</a>
     </li>
 
