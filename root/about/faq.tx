@@ -111,11 +111,6 @@ See [CPAN Bus Factor](https://www.olafalders.com/2021/06/30/cpan-bus-factor/).
 The API docs can be found by visiting [api.metacpan.org](https://api.metacpan.org).
 API requests need to be sent to api.metacpan.org/v1/.
 
-## How can I try the API
-
-[https://explorer.metacpan.org/](https://explorer.metacpan.org/) is an easy way
-to try sending queries to the back-end.
-
 ## What is a PAUSE account and do I need one
 
 [PAUSE](https://pause.perl.org/) (The Perl Authors Upload Server) is the system
