@@ -113,6 +113,7 @@ $link-hover-color-dark: #539bf5;
 @import "bootstrap/scss/close";
 @import "bootstrap/scss/modal";
 @import "bootstrap/scss/tooltip";
+@import "bootstrap/scss/popover";
 @import "bootstrap/scss/helpers";
 @import "bootstrap/scss/utilities/api";
 
@@ -145,8 +146,6 @@ $fa-font-path: "../../../node_modules/@fortawesome/fontawesome-free/webfonts";
 @import "@fortawesome/fontawesome-free/scss/regular.scss";
 @import "@fortawesome/fontawesome-free/scss/solid.scss";
 @import "@fortawesome/fontawesome-free/scss/brands.scss";
-
-@import "qtip2/dist/jquery.qtip.css";
 
 @import "./global.scss";
 @import "./about.scss";

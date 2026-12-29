@@ -187,20 +187,14 @@ a.ellipsis:hover * {
     border: none;
 }
 
-.qtip-github {
-    font-size: 12px;
-    max-width: 800px;
+.popover-github {
+    --bs-popover-max-width: 800px;
+    --bs-popover-font-size: 12px;
+    --bs-popover-body-padding-x: 0;
+    --bs-popover-body-padding-y: 0;
 
-    .relatized {
+    .relatize {
         white-space: nowrap;
-    }
-    .qtip-content {
-        padding: 0;
-        margin: 0;
-        height: auto;
-        min-height: auto;
-        width: auto;
-        min-width: auto;
     }
 
     table {

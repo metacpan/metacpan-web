@@ -1,9 +1,7 @@
 'use strict';
-const jQuery = require('jquery');
+const { Popover } = require('bootstrap');
 const Mousetrap = require('mousetrap');
 const relatizeDate = require('./relatize_date.js');
-
-require('qtip2');
 
 // Popup HTML is built from untrusted GitHub API data, in text and quoted attributes.
 const escapeHtml = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -12,6 +10,17 @@ const escapeHtml = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)}
 const linkIfHttp = v => (/^https?:\/\//i.test(v)
     ? '<a href="' + escapeHtml(v) + '">' + escapeHtml(v) + '</a>'
     : escapeHtml(v));
+
+const getJson = async (url) => {
+    const response = await fetch(url);
+    const data = await response.json().catch(() => {
+        throw new Error('An error occurred');
+    });
+    if (!response.ok) {
+        throw new Error(data.message || 'An error occurred');
+    }
+    return data;
+};
 
 // TODO: In some cases there are separate web/clone urls, but they resolve
 // to the same github repo.  If you mouse over both the requests are made
@@ -38,16 +47,12 @@ class GitHubUrl {
     config = {
         issues: {
             pattern:     /^(?:https?:\/\/)?(?:www\.)?github\.com\/([^/]+)\/([^/]+)\/issues\/?$/,
-            prepareData: function (data, cb) {
+            prepareData: async function (data) {
                 // we need additionally the repo info
-                var url = this.url.replace('/issues', '');
-                fetch(url).then(response => response.json())
-                    .then((repo) => {
-                        cb({
-                            issues: data,
-                            repo:   repo,
-                        });
-                    });
+                return {
+                    issues: data,
+                    repo:   await getJson(this.url.replace('/issues', '')),
+                };
             },
             render: function (data) {
                 if (data.issues.length === 0) {
@@ -161,47 +166,68 @@ class GitHubUrl {
             return;
         }
 
-        var self = this;
-        var qtip;
-        var tooltip = jQuery(this.item).qtip({
-            content: {
-                ajax: {
-                    dataType: 'json',
-                    type:     'GET',
-                    url:      this.url,
-                    error:    function (data) {
-                        var error = (data && data.message) || 'An error occurred';
-                        qtip.set('content.text', '<i>' + error + '</i>');
-                    },
-                    success: function (data) {
-                        self.prepareData(data, function (data) {
-                            var html = self.render(data);
-                            qtip.set('content.text', html);
-                            for (const date of document.querySelectorAll('.qtip-github .relatize')) {
-                                if (!date.classList.contains('relatized')) {
-                                    relatizeDate([date]);
-                                    date.classList.add('relatized');
-                                }
-                            }
-                        });
-                    },
-                },
-                text:  '<i class="fa fa-spinner fa-spin"></i>',
-                title: 'GitHub Info',
-            },
-            hide: {
-                event: 'mouseleave',
-                fixed: true,
-            },
-            position: {
-                at: 'right center',
-                my: 'left center',
-            },
-            style: {
-                classes: 'qtip-shadow qtip-rounded qtip-light qtip-github',
-            },
+        const link = this.item;
+        const popover = new Popover(link, {
+            html:        true,
+            trigger:     'manual',
+            placement:   'right',
+            animation:   false,
+            title:       'GitHub Info',
+            content:     '<i class="fa fa-spinner fa-spin"></i>',
+            customClass: 'popover-github',
+            // A fresh object, as Default.allowList is shared with every site tooltip;
+            // tbody because the sanitizer's parser adds it and drops unlisted elements whole.
+            allowList:   { ...Popover.Default.allowList, table: [], tbody: [], tr: [], th: [], td: [] },
         });
-        qtip = tooltip.qtip('api');
+        let shown = false;
+        // setContent on an open popover re-shows it without resetting Bootstrap's
+        // hover state, which then hides it; hide() first resets that state.
+        const setBody = (html) => {
+            popover.hide();
+            popover.setContent({ '.popover-body': html });
+            if (shown) popover.show();
+        };
+
+        let fetched = false;
+        let hideTimer;
+
+        const show = () => {
+            clearTimeout(hideTimer);
+            if (shown) return;
+            shown = true;
+            popover.show();
+            if (fetched) return;
+            fetched = true;
+            getJson(this.url)
+                .then(data => this.prepareData(data))
+                .then(data => setBody(this.render(data)))
+                .catch(e => setBody('<i>' + escapeHtml(e.message) + '</i>'));
+        };
+        const hideNow = () => {
+            clearTimeout(hideTimer);
+            shown = false;
+            popover.hide();
+        };
+        // The delay lets the pointer cross from the link into the popup to use its links.
+        const hide = () => {
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(hideNow, 150);
+        };
+
+        link.addEventListener('mouseenter', show);
+        link.addEventListener('focus', show);
+        link.addEventListener('mouseleave', hide);
+        link.addEventListener('blur', hide);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && shown) hideNow();
+        });
+
+        // Bootstrap builds a fresh tip element on every show.
+        link.addEventListener('inserted.bs.popover', () => {
+            relatizeDate(popover.tip.querySelectorAll('.relatize'));
+            popover.tip.addEventListener('mouseenter', show);
+            popover.tip.addEventListener('mouseleave', hide);
+        });
     }
 
     // This loops over the keys/values found in this.config and
@@ -225,13 +251,9 @@ class GitHubUrl {
         return false;
     }
 
-    prepareData(data, cb) {
-        if (typeof this.config[this.type].prepareData === 'function') {
-            this.config[this.type].prepareData.call(this, data, cb);
-        }
-        else {
-            cb(data);
-        }
+    prepareData(data) {
+        const prepare = this.config[this.type].prepareData;
+        return prepare ? prepare.call(this, data) : data;
     }
 
     render(data) {
