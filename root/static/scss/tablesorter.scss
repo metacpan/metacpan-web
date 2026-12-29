@@ -9,12 +9,20 @@ table.tablesorter {
             white-space: nowrap;
             direction: ltr;
 
-            .tablesorter-header-inner {
-                display: inline;
+            button {
+                background: none;
+                border: 0;
+                padding: 0;
+                color: inherit;
+                font: inherit;
+                font-weight: inherit;
+                text-align: inherit;
+                white-space: inherit;
+                cursor: inherit;
             }
 
             // TODO: clean up hardcoded Font Awesome properties
-            &:after {
+            button:after {
                 font-family: "Font Awesome 6 Free";
                 font-weight: 900;
                 -moz-osx-font-smoothing: grayscale;
@@ -26,12 +34,15 @@ table.tablesorter {
                 line-height: inherit;
                 padding-left: 5px;
                 content: "\f0dc"; // fa-sort
+                content: "\f0dc" / "";
             }
-            &.tablesorter-headerDesc:after {
+            &.tablesorter-headerDesc button:after {
                 content: "\f0d7"; // fa-caret-down
+                content: "\f0d7" / "";
             }
-            &.tablesorter-headerAsc:after {
+            &.tablesorter-headerAsc button:after {
                 content: "\f0d8"; // fa-caret-up
+                content: "\f0d8" / "";
             }
         }
     }

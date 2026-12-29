@@ -5,8 +5,8 @@ use namespace::autoclean;
 
 BEGIN { extends 'MetaCPAN::Web::Controller' }
 
-# The order of the columns matters here. It aims to be compatible
-# to jQuery tablesorter plugin.
+# Column order defines the indices of the ?sort=[[col,dir]] parameter handled
+# by the Sortable action role (lib/MetaCPAN/Web/ActionRole/Sortable.pm).
 __PACKAGE__->config(
     sort => {
         dependencies => {
